@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be a Titan - Minecraft Forge Mod</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0a0a12;
+            color: #c8c8d0;
+            line-height: 1.6;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+            padding: 80px 20px;
+            text-align: center;
+            border-bottom: 3px solid #00aaff;
+        }
+        .hero h1 {
+            font-size: 3.5em;
+            color: #00ccff;
+            text-shadow: 0 0 30px rgba(0, 170, 255, 0.5);
+            letter-spacing: 4px;
+        }
+        .hero p {
+            font-size: 1.3em;
+            color: #888;
+            margin-top: 15px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        h2 {
+            color: #00ccff;
+            font-size: 2em;
+            margin: 40px 0 15px;
+            border-bottom: 2px solid #1a1a2e;
+            padding-bottom: 8px;
+        }
+        h3 { color: #ffaa00; font-size: 1.4em; margin: 25px 0 10px; }
+        .titan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        .titan-card {
+            background: #12121e;
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #1a1a2e;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .titan-card:hover { transform: translateY(-5px); border-color: #00ccff; }
+        .titan-card h4 { font-size: 1.5em; margin-bottom: 8px; }
+        .titan-card .ability { color: #00aaff; font-size: 0.95em; }
+        .titan-card .stats { color: #666; font-size: 0.85em; margin-top: 8px; }
+        .godzilla { border-left: 4px solid #3a0000; }
+        .ghidorah { border-left: 4px solid #8b8000; }
+        .mothra { border-left: 4px solid #00c8ff; }
+        .rodan { border-left: 4px solid #ff4500; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #1a1a2e; }
+        th { color: #00ccff; font-weight: 600; }
+        td { color: #aaa; }
+        .keybind {
+            display: inline-block;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-family: monospace;
+            font-weight: bold;
+            color: #00ccff;
+            margin: 2px;
+        }
+        .stage-badge {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85em;
+        }
+        .baby { background: #2a4a2a; color: #6fae6f; }
+        .teen { background: #2a3a4a; color: #6faebf; }
+        .adult { background: #4a2a2a; color: #bf6f6f; }
+        .note {
+            background: #1a1a2e;
+            border-left: 4px solid #ffaa00;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        .note strong { color: #ffaa00; }
+        .footer { text-align: center; padding: 40px 20px; color: #444; border-top: 2px solid #1a1a2e; }
+        .section { background: #0f0f1a; border-radius: 12px; padding: 30px; margin: 20px 0; }
+        ul { margin-left: 20px; }
+        li { margin: 8px 0; }
+        code { background: #1a1a2e; padding: 2px 8px; border-radius: 4px; color: #00ccff; font-family: monospace; }
+        .glow { color: #00ccff; }
+        .orange { color: #ff8800; }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>🦖 BE A TITAN</h1>
+    <p>Minecraft Forge 1.20.1 Mod — Become the King of the Monsters</p>
+</div>
+
+<div class="container">
+
+    <div class="section">
+        <h2>What is Be a Titan?</h2>
+        <p>Be a Titan is a Minecraft mod that lets you <strong>become</strong> one of four legendary kaiju. You don't just ride them — you <em>are</em> the titan. Your player avatar disappears, and you see the world through the eyes of a towering monster.</p>
+        <p>Fight mobs, grow from a tiny baby to a towering adult, and unleash devastating abilities like atomic breath, tail whips, and missile launches. Build your titan, train it, and become the ultimate Kaiju.</p>
+    </div>
+
+    <div class="section">
+        <h2>🐉 Choose Your Titan</h2>
+        <p>Press <span class="keybind">K</span> in-game to open the <strong>Kaiju Menu</strong>. Click a titan card, then click <strong>"Become"</strong> to spawn in as that titan.</p>
+        
+        <div class="titan-grid">
+            <div class="titan-card godzilla">
+                <h4>🦖 Godzilla</h4>
+                <p style="color:#666; font-size:0.9em;">King of the Monsters</p>
+                <p class="ability">⚡ Atomic Breath / Shockwave</p>
+                <div class="stats">
+                    HP: 200 | DMG: 8 | Speed: 0.5<br>
+                    Blue dorsal plates, orange eyes<br>
+                    Exclusive: Ultimate Atomic Breath (Adult only)
+                </div>
+            </div>
+            <div class="titan-card ghidorah">
+                <h4>🐲 King Ghidorah</h4>
+                <p style="color:#666; font-size:0.9em;">Three-headed Dragon</p>
+                <p class="ability">⚡ Triple Lightning</p>
+                <div class="stats">
+                    HP: 180 | DMG: 6 | Speed: 0.6<br>
+                    Golden scales, three heads
+                </div>
+            </div>
+            <div class="titan-card mothra">
+                <h4>🦋 Mothra</h4>
+                <p style="color:#666; font-size:0.9em;">Sacred Moth Guardian</p>
+                <p class="ability">⚡ Stunning Flutter</p>
+                <div class="stats">
+                    HP: 160 | DMG: 4 | Speed: 0.7<br>
+                    Winged, elegant design
+                </div>
+            </div>
+            <div class="titan-card rodan">
+                <h4>🐦 Rodan</h4>
+                <p style="color:#666; font-size:0.9em;">Pteranodon Fire Bird</p>
+                <p class="ability">⚡ Sonic Wings</p>
+                <div class="stats">
+                    HP: 180 | DMG: 5 | Speed: 0.8<br>
+                    Fastest titan, volcanic theme
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📊 Growth Stages</h2>
+        <p>Your titan starts as a <strong>Baby</strong> and grows through three stages by gaining XP from fighting mobs. Each stage increases your size, health, damage, and speed.</p>
+        
+        <table>
+            <tr>
+                <th>Stage</th>
+                <th>Scale</th>
+                <th>Max Health</th>
+                <th>Attack Damage</th>
+                <th>Movement Speed</th>
+                <th>XP to Next Stage</th>
+            </tr>
+            <tr>
+                <td><span class="stage-badge baby">BABY</span></td>
+                <td>0.4x (1 block tall)</td>
+                <td>40 HP (20 hearts)</td>
+                <td>4 DMG (2 hearts)</td>
+                <td>0.5</td>
+                <td>100 XP</td>
+            </tr>
+            <tr>
+                <td><span class="stage-badge teen">TEEN</span></td>
+                <td>1.6x</td>
+                <td>120 HP (60 hearts)</td>
+                <td>8 DMG (4 hearts)</td>
+                <td>0.6</td>
+                <td>300 XP</td>
+            </tr>
+            <tr>
+                <td><span class="stage-badge adult">ADULT</span></td>
+                <td>Full size</td>
+                <td>400 HP (200 hearts)</td>
+                <td>18 DMG (9 hearts)</td>
+                <td>0.7</td>
+                <td>Max stage</td>
+            </tr>
+        </table>
+
+        <div class="note">
+            <strong>How to gain XP:</strong>
+            <ul>
+                <li>Gain <strong>+1 XP</strong> passively every 5 seconds while tamed</li>
+                <li>Gain <strong>+5 XP</strong> each time you attack a mob</li>
+                <li>Baby needs 100 XP to become Teen, Teen needs 300 XP to become Adult</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🎮 Controls</h2>
+        <p>All keybinds are under the <strong>"Be a Titan"</strong> category in Options → Controls.</p>
+        
+        <table>
+            <tr><th>Key</th><th>Action</th><th>When</th></tr>
+            <tr><td><span class="keybind">K</span></td><td>Open Kaiju Menu</td><td>Anytime</td></tr>
+            <tr><td><span class="keybind">R</span></td><td>Reload resources (fix textures)</td><td>Anytime</td></tr>
+            <tr><td><span class="keybind">H</span></td><td>Show help in chat</td><td>Anytime</td></tr>
+            <tr><td><span class="keybind">1</span></td><td>Slap ability</td><td>While riding titan</td></tr>
+            <tr><td><span class="keybind">2</span></td><td>Tail Whip ability</td><td>While riding titan</td></tr>
+            <tr><td><span class="keybind">3</span></td><td>Atomic Breath (Adult) / Shockwave (Baby)</td><td>While riding titan</td></tr>
+            <tr><td><span class="keybind">4</span></td><td>Missile Launch (Baby only)</td><td>While riding titan</td></tr>
+            <tr><td><span class="keybind">W A S D</span></td><td>Move titan</td><td>While riding</td></tr>
+            <tr><td><span class="keybind">Space</span></td><td>Jump</td><td>While riding</td></tr>
+            <tr><td><span class="keybind">Shift</span></td><td>Dismount titan</td><td>While riding</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>⚡ Abilities</h2>
+        
+        <h3>Slap <span style="color:#666; font-size:0.7em;">(Key 1)</span></h3>
+        <p>Quick claw swipe. Deals attack damage to nearby mobs. Short cooldown (2.5 seconds).</p>
+        
+        <h3>Tail Whip <span style="color:#666; font-size:0.7em;">(Key 2)</span></h3>
+        <p>Lateral tail sweep. Knocks back nearby mobs. Medium cooldown (3 seconds).</p>
+        
+        <h3>Atomic Breath / Shockwave <span style="color:#666; font-size:0.7em;">(Key 3)</span></h3>
+        <ul>
+            <li><strong class="orange">Baby Godzilla:</strong> Atomic Shockwave — cyan ring expanding outward, 2 hearts damage, knockback, dorsal plates glow blue. 5s cooldown.</li>
+            <li><strong class="glow">Teen/Adult Godzilla:</strong> Atomic Breath — visible blue beam from mouth to target, 4 hearts damage. 5s cooldown.</li>
+            <li><strong>Ultimate Atomic Breath</strong> — Only available to <strong>Adult Godzilla</strong>. The most powerful attack in the mod.</li>
+        </ul>
+        
+        <h3>Missile Launch <span style="color:#666; font-size:0.7em;">(Key 4, Baby only)</span></h3>
+        <p>Launches your baby titan 12 blocks into the sky. Applies Slow Falling so you land safely. This is your escape move — use it when overwhelmed. 10 second cooldown.</p>
+    </div>
+
+    <div class="section">
+        <h2>📖 How to Play</h2>
+        
+        <h3>Step 1: Become a Titan</h3>
+        <ul>
+            <li>Press <span class="keybind">K</span> to open the Kaiju Menu</li>
+            <li>Click a titan card (Godzilla, Ghidorah, Mothra, or Rodan)</li>
+            <li>Click <strong>"Become"</strong> — you'll instantly spawn in as that titan</li>
+            <li>Your player avatar disappears — you ARE the titan now</li>
+        </ul>
+
+        <h3>Step 2: Survive and Fight</h3>
+        <ul>
+            <li>Use <span class="keybind">W A S D</span> to move your titan</li>
+            <li>Use <span class="keybind">Space</span> to jump</li>
+            <li>Attack mobs to gain XP and grow</li>
+            <li>Use abilities <span class="keybind">1</span>-<span class="keybind">4</span> to fight</li>
+            <li>While riding, the titan won't auto-attack — you have full control</li>
+        </ul>
+
+        <h3>Step 3: Grow Your Titan</h3>
+        <ul>
+            <li>Fight mobs to gain XP (+5 per hit, +1 per 5 seconds passively)</li>
+            <li>At <strong>100 XP</strong>, Baby grows into Teen (bigger, stronger, more health)</li>
+            <li>At <strong>300 XP</strong>, Teen grows into Adult (full size, massive stats)</li>
+            <li>Each growth stage increases health, damage, speed, and size</li>
+        </ul>
+
+        <h3>Step 4: Dismount</h3>
+        <ul>
+            <li>Press <span class="keybind">Shift</span> to dismount</li>
+            <li>The titan regains its AI and will defend itself</li>
+            <li>Press <span class="keybind">K</span> again to become a different titan</li>
+        </ul>
+
+        <h3>Tips</h3>
+        <ul>
+            <li>If textures look wrong, press <span class="keybind">R</span> to reload resources</li>
+            <li>If the model looks miscolored, restart Minecraft and re-enter the world</li>
+            <li>Press <span class="keybind">H</span> anytime to see all keybinds in chat</li>
+            <li>Opening your inventory (E) shows your player avatar while still riding the titan</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🔧 Installation</h2>
+        <ul>
+            <li><strong>Requirements:</strong> Minecraft 1.20.1, Forge 47.x, GeckoLib 4.8.4</li>
+            <li>Place <code>titan-1.0.0.jar</code> in your <code>.minecraft/mods/</code> folder</li>
+            <li>Launch Minecraft with Forge 1.20.1</li>
+            <li>Press <span class="keybind">K</span> in-game to open the Kaiju Menu</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🎬 Animations</h2>
+        <p>The mod includes 9 custom animations powered by GeckoLib:</p>
+        <table>
+            <tr><th>Animation</th><th>Type</th><th>Description</th></tr>
+            <tr><td>idle</td><td>Loop</td><td>Subtle breathing, weight shift</td></tr>
+            <tr><td>walk</td><td>Loop</td><td>Leg + arm swing while moving</td></tr>
+            <tr><td>roar</td><td>Once</td><td>Head back, mouth open, intimidating stance</td></tr>
+            <tr><td>attack</td><td>Once</td><td>Standard claw attack</td></tr>
+            <tr><td>tail_whip</td><td>Once</td><td>Tail sweep animation</td></tr>
+            <tr><td>slap</td><td>Once</td><td>Quick claw swipe</td></tr>
+            <tr><td>atomic_breath</td><td>Once</td><td>Head forward, dorsal glow, beam</td></tr>
+            <tr><td>atomic_shockwave</td><td>Once</td><td>Baby version — plates pulse blue</td></tr>
+            <tr><td>missile_launch</td><td>Once</td><td>Crouch, spring up, blast off</td></tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>🏆 Special Features</h2>
+        <ul>
+            <li><strong>Auto-mount:</strong> Clicking "Become" instantly mounts you — no right-clicking needed</li>
+            <li><strong>AI toggle:</strong> While riding, all titan AI is disabled (full player control). When you dismount, AI re-enables for self-defense</li>
+            <li><strong>Player invisibility:</strong> Your player model is hidden while riding (but shown in inventory)</li>
+            <li><strong>Growth system:</strong> Passive XP gain + combat XP = automatic stage progression</li>
+            <li><strong>Per-stage stats:</strong> Health, damage, speed, and jump all scale with growth stage</li>
+            <li><strong>Resource reload:</strong> Press R to fix texture issues without restarting</li>
+            <li><strong>Help system:</strong> Press H for in-chat keybind reference</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>🚧 Coming Soon</h2>
+        <ul>
+            <li><strong>Ultimate Atomic Breath</strong> — Adult Godzilla exclusive ultimate attack</li>
+            <li><strong>Per-titan models</strong> — Unique models for Ghidorah (3 heads), Mothra (wings), Rodan (beak)</li>
+            <li><strong>Teen Godzilla model</strong> — Custom detailed model with MonsterVerse-style head</li>
+            <li><strong>Progression quests</strong> — Missions to unlock special abilities</li>
+            <li><strong>More abilities</strong> per titan type</li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>🦖 Be a Titan Mod — Forge 1.20.1 + GeckoLib 4.8.4</p>
+    <p>Built with passion by a Minecraft modder who wanted to become Godzilla</p>
+    <p style="margin-top:10px; color:#333;">Mod ID: com.amarid.titan | Version 1.0.0</p>
+</div>
+
+</body>
+</html>
